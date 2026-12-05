@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chakwal Environmental Monitoring Web GIS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.10.0/ol.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/ol@10.10.0/dist/ol.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div><div class="eyebrow">ENVIRONMENTAL MONITORING · CHAKWAL DISTRICT</div>
+    <h1>Chakwal Weather Monitor</h1><p>Current meteorological conditions across three locations</p></div>
+    <button id="refresh" type="button">Refresh weather</button>
+  </header>
+  <main>
+    <aside>
+      <div class="section-label">STUDY AREA</div>
+      <h2>Chakwal, Punjab</h2>
+      <p class="muted">Select a location to explore its current weather.</p>
+      <div id="status" role="status" aria-live="polite">Loading current weather…</div>
+      <div id="locations"></div>
+      <div class="note">Source: Open-Meteo weather model data. Times shown in Pakistan Standard Time (PKT).</div>
+    </aside>
+    <section class="map-panel" aria-label="Interactive weather map">
+      <div id="map" tabindex="0"></div>
+      <div class="legend">
+        <strong>Temperature (°C)</strong>
+        <div><i style="background:#2563eb"></i>Below 10</div>
+        <div><i style="background:#16a34a"></i>10 – &lt;20</div>
+        <div><i style="background:#eab308"></i>20 – &lt;30</div>
+        <div><i style="background:#f97316"></i>30 – &lt;40</div>
+        <div><i style="background:#dc2626"></i>40 and above</div>
+        <div><i style="background:#64748b"></i>No data</div>
+      </div>
+      <div id="popup" class="popup" hidden>
+        <button id="popup-close" aria-label="Close popup" type="button">×</button>
+        <div id="popup-content"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Hafsa Amjad · FA23-BRG-027</span><span>OpenLayers · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · OpenStreetMap</span></footer>
+</body>
+</html>
